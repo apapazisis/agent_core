@@ -1,2 +1,3 @@
-# agent_core
-WIP AWS AgentCore
+# AWS AgentCore
+
+Repository: https://github.com/awswithchetan/aws-ai-agentcore.git
