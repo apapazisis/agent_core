@@ -3,7 +3,7 @@ provider "aws" {
 
   default_tags {
     tags = {
-      repository = "k8s"
+      repository = "agent-core"
     }
   }
 }

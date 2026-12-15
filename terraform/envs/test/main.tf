@@ -18,4 +18,7 @@ terraform {
 
 module "main" {
   source = "../../main"
+
+  environment = "test"
+  image_tag   = "latest"
 }

@@ -1,0 +1,19 @@
+resource "aws_bedrockagentcore_agent_runtime" "aria" {
+  agent_runtime_name = "aria"
+  description        = "Module 03 — Runtime"
+  role_arn           = aws_iam_role.aria.arn
+
+  agent_runtime_artifact {
+    container_configuration {
+      container_uri = "${aws_ecr_repository.aria.repository_url}@${data.aws_ecr_image.aria.image_digest}"
+    }
+  }
+
+  network_configuration {
+    network_mode = "PUBLIC"
+  }
+
+  environment_variables = {
+    AWS_REGION = data.aws_region.current.region
+  }
+}
