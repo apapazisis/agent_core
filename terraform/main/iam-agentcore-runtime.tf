@@ -67,3 +67,18 @@ resource "aws_iam_role_policy" "aria_kb" {
   role   = aws_iam_role.aria.id
   policy = data.aws_iam_policy_document.aria_kb.json
 }
+
+data "aws_iam_policy_document" "aria_gateway" {
+  statement {
+    sid       = "InvokeShopSmartGateway"
+    effect    = "Allow"
+    actions   = ["bedrock-agentcore:InvokeGateway"]
+    resources = [aws_bedrockagentcore_gateway.shopsmart.gateway_arn]
+  }
+}
+
+resource "aws_iam_role_policy" "aria_gateway" {
+  name   = "AriaGatewayInvoke"
+  role   = aws_iam_role.aria.id
+  policy = data.aws_iam_policy_document.aria_gateway.json
+}

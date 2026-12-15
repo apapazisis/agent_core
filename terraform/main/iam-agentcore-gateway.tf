@@ -20,7 +20,7 @@ data "aws_iam_policy_document" "shopsmart_gateway" {
   statement {
     effect    = "Allow"
     actions   = ["execute-api:Invoke"]
-    resources = ["${aws_api_gateway_stage.this.execution_arn}/GET/orders"]
+    resources = ["${aws_api_gateway_stage.this.execution_arn}/*/*"]
   }
 }
 
