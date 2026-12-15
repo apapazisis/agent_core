@@ -1,0 +1,43 @@
+resource "aws_bedrockagentcore_gateway" "shopsmart" {
+  name        = "shopsmart-gateway"
+  description = "Exposes the ShopSmart backend API to Aria as MCP tools"
+  role_arn    = aws_iam_role.shopsmart_gateway.arn
+
+  protocol_type   = "MCP"
+  authorizer_type = "AWS_IAM"
+}
+
+resource "aws_bedrockagentcore_gateway_target" "shopsmart_api" {
+  name               = "shopsmart-api"
+  description        = "ShopSmart orders API"
+  gateway_identifier = aws_bedrockagentcore_gateway.shopsmart.gateway_id
+
+  credential_provider_configuration {
+    gateway_iam_role {}
+  }
+
+  target_configuration {
+    mcp {
+      api_gateway {
+        rest_api_id = aws_api_gateway_rest_api.shopsmart.id
+        stage       = aws_api_gateway_stage.this.stage_name
+
+        api_gateway_tool_configuration {
+          tool_filter {
+            filter_path = "/orders"
+            methods     = ["GET"]
+          }
+
+          tool_override {
+            path        = "/orders"
+            method      = "GET"
+            name        = "list_orders"
+            description = "List the orders of a ShopSmart customer"
+          }
+        }
+      }
+    }
+  }
+
+  depends_on = [aws_iam_role_policy.shopsmart_gateway]
+}

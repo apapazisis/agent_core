@@ -33,6 +33,13 @@ resource "aws_api_gateway_integration" "orders_get" {
   integration_http_method = "POST"
 }
 
+resource "aws_api_gateway_method_response" "orders_get" {
+  rest_api_id = aws_api_gateway_rest_api.shopsmart.id
+  resource_id = aws_api_gateway_resource.orders.id
+  http_method = aws_api_gateway_method.orders_get.http_method
+  status_code = "200"
+}
+
 resource "aws_lambda_permission" "apigw" {
   statement_id  = "AllowShopSmartApi"
   action        = "lambda:InvokeFunction"
@@ -44,13 +51,12 @@ resource "aws_lambda_permission" "apigw" {
 resource "aws_api_gateway_deployment" "shopsmart" {
   rest_api_id = aws_api_gateway_rest_api.shopsmart.id
 
-  # API changes go live only with a new deployment. Add new resources, methods
-  # and integrations here.
   triggers = {
     redeployment = sha1(jsonencode([
       aws_api_gateway_resource.orders,
       aws_api_gateway_method.orders_get,
       aws_api_gateway_integration.orders_get,
+      aws_api_gateway_method_response.orders_get,
     ]))
   }
 
