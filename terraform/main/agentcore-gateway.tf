@@ -3,7 +3,12 @@ resource "aws_bedrockagentcore_gateway" "shopsmart" {
   description = "Exposes the ShopSmart backend API to Aria as MCP tools"
   role_arn    = aws_iam_role.shopsmart_gateway.arn
 
-  protocol_type   = "MCP"
+  protocol_type = "MCP"
+  protocol_configuration {
+    mcp {
+      supported_versions = ["2025-11-25", "2026-07-28"]
+    }
+  }
   authorizer_type = "AWS_IAM"
 }
 

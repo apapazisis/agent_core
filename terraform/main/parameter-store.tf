@@ -27,3 +27,9 @@ resource "aws_ssm_parameter" "aria_kb_num_results" {
   type  = "String"
   value = "5"
 }
+
+resource "aws_ssm_parameter" "aria_gateway_endpoint" {
+  name  = "/aria/gateway_endpoint"
+  type  = "String"
+  value = aws_bedrockagentcore_gateway.shopsmart.gateway_url
+}
