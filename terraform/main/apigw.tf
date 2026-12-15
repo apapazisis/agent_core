@@ -28,13 +28,11 @@ resource "aws_api_gateway_method" "orders_get" {
 }
 
 resource "aws_api_gateway_integration" "orders_get" {
-  rest_api_id = aws_api_gateway_rest_api.shopsmart.id
-  resource_id = aws_api_gateway_resource.orders.id
-  http_method = aws_api_gateway_method.orders_get.http_method
-  type        = "AWS_PROXY"
-  uri         = aws_lambda_function.public.invoke_arn
-
-  # Lambda is always invoked with POST, whatever the API method is.
+  rest_api_id             = aws_api_gateway_rest_api.shopsmart.id
+  resource_id             = aws_api_gateway_resource.orders.id
+  http_method             = aws_api_gateway_method.orders_get.http_method
+  type                    = "AWS_PROXY"
+  uri                     = aws_lambda_function.public.invoke_arn
   integration_http_method = "POST"
 }
 
@@ -52,6 +50,7 @@ resource "aws_lambda_permission" "apigw" {
   principal     = "apigateway.amazonaws.com"
   source_arn    = "${aws_api_gateway_rest_api.shopsmart.execution_arn}/*/GET/orders"
 }
+# GET /orders
 
 resource "aws_api_gateway_deployment" "shopsmart" {
   rest_api_id = aws_api_gateway_rest_api.shopsmart.id
