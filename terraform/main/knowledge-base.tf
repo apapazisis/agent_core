@@ -1,54 +1,3 @@
-resource "aws_s3_bucket" "shopsmart_kb" {
-  bucket        = "shopsmart-knowledge-base-${data.aws_caller_identity.current.account_id}"
-  force_destroy = true
-}
-
-data "aws_iam_policy_document" "shopsmart_kb_trust" {
-  statement {
-    actions = ["sts:AssumeRole"]
-
-    principals {
-      type        = "Service"
-      identifiers = ["bedrock.amazonaws.com"]
-    }
-
-    condition {
-      test     = "StringEquals"
-      variable = "aws:SourceAccount"
-      values   = [data.aws_caller_identity.current.account_id]
-    }
-
-    condition {
-      test     = "ArnLike"
-      variable = "aws:SourceArn"
-      values   = ["arn:aws:bedrock:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:knowledge-base/*"]
-    }
-  }
-}
-
-resource "aws_iam_role" "shopsmart_kb" {
-  name               = "ShopSmartKnowledgeBaseRole"
-  assume_role_policy = data.aws_iam_policy_document.shopsmart_kb_trust.json
-}
-
-data "aws_iam_policy_document" "shopsmart_kb" {
-  statement {
-    actions   = ["s3:ListBucket"]
-    resources = ["arn:aws:s3:::shopsmart-knowledge-base-${data.aws_caller_identity.current.account_id}"]
-  }
-
-  statement {
-    actions   = ["s3:GetObject"]
-    resources = ["arn:aws:s3:::shopsmart-knowledge-base-${data.aws_caller_identity.current.account_id}/*"]
-  }
-}
-
-resource "aws_iam_role_policy" "shopsmart_kb" {
-  name   = "ShopSmartKnowledgeBaseS3Read"
-  role   = aws_iam_role.shopsmart_kb.id
-  policy = data.aws_iam_policy_document.shopsmart_kb.json
-}
-
 resource "aws_bedrockagent_knowledge_base" "shopsmart" {
   name     = "shopsmart-kb"
   role_arn = aws_iam_role.shopsmart_kb.arn
@@ -80,6 +29,9 @@ resource "aws_bedrockagent_data_source" "shopsmart_docs" {
           bucketOwnerAccountId = data.aws_caller_identity.current.account_id
         }
         aclEnabled = false
+        filterConfiguration = {
+          maxFileSizeInMegaBytes = "500"
+        }
       })
 
       media_extraction_configuration {
