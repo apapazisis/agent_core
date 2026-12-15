@@ -32,7 +32,7 @@ resource "aws_bedrockagentcore_gateway_target" "shopsmart_api" {
             path        = "/orders"
             method      = "GET"
             name        = "list_orders"
-            description = "List the orders of a ShopSmart customer"
+            description = "Returns all orders placed by the given customer ID. Use when a customer asks about their order history or wants to see all their current orders. customerId is the customer ID (e.g. C001)."
           }
         }
       }

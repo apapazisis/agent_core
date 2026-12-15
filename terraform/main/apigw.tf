@@ -20,6 +20,11 @@ resource "aws_api_gateway_method" "orders_get" {
   http_method    = "GET"
   operation_name = "list_orders"
   authorization  = "AWS_IAM"
+
+  # Declared so the gateway exposes it to the LLM as a tool parameter.
+  request_parameters = {
+    "method.request.querystring.customerId" = true
+  }
 }
 
 resource "aws_api_gateway_integration" "orders_get" {

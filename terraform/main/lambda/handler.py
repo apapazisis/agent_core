@@ -6,13 +6,13 @@ logger.setLevel(logging.INFO)
 
 
 def lambda_handler(event, context):
-    """Handle GET /orders?name=... from API Gateway (Lambda proxy integration)."""
+    """Handle GET /orders?customerId=... from API Gateway (Lambda proxy integration)."""
     logger.info("%s %s", event.get("httpMethod"), event.get("path"))
     # API Gateway sends null when there are no query parameters.
     params = event.get("queryStringParameters") or {}
-    name = params.get("name", "world")
+    customer_id = params.get("customerId", "world")
     return {
         "statusCode": 200,
         "headers": {"Content-Type": "application/json"},
-        "body": json.dumps({"message": f"Hello, {name}!"}),
+        "body": json.dumps({"message": f"Hello, {customer_id}!"}),
     }
