@@ -19,3 +19,8 @@ resource "aws_bedrockagentcore_agent_runtime" "aria" {
 
   depends_on = [aws_iam_service_linked_role.agentcore_runtime_identity]
 }
+
+resource "aws_cloudwatch_log_group" "aria_runtime" {
+  name              = "/aws/bedrock-agentcore/runtimes/${aws_bedrockagentcore_agent_runtime.aria.agent_runtime_id}-DEFAULT"
+  retention_in_days = 14
+}
