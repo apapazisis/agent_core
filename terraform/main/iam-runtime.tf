@@ -1,3 +1,7 @@
+resource "aws_iam_service_linked_role" "agentcore_runtime_identity" {
+  aws_service_name = "runtime-identity.bedrock-agentcore.amazonaws.com"
+}
+
 data "aws_iam_policy_document" "aria_trust" {
   statement {
     effect  = "Allow"

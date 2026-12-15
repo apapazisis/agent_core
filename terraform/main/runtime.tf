@@ -16,4 +16,6 @@ resource "aws_bedrockagentcore_agent_runtime" "aria" {
   environment_variables = {
     AWS_REGION = data.aws_region.current.region
   }
+
+  depends_on = [aws_iam_service_linked_role.agentcore_runtime_identity]
 }
