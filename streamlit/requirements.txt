@@ -1,0 +1,3 @@
+# Streamlit: open-source Python framework for building interactive web apps and data dashboards
+
+streamlit>=1.0
