@@ -15,3 +15,15 @@ resource "aws_ssm_parameter" "aria_runtime_arn" {
   type  = "String"
   value = aws_bedrockagentcore_agent_runtime.aria.agent_runtime_arn
 }
+
+resource "aws_ssm_parameter" "aria_knowledge_base_id" {
+  name  = "/aria/knowledge_base_id"
+  type  = "String"
+  value = aws_bedrockagent_knowledge_base.shopsmart.id
+}
+
+resource "aws_ssm_parameter" "aria_kb_num_results" {
+  name  = "/aria/kb_num_results"
+  type  = "String"
+  value = "5"
+}

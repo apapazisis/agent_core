@@ -52,3 +52,18 @@ resource "aws_iam_role_policy" "aria_ssm" {
   role   = aws_iam_role.aria.id
   policy = data.aws_iam_policy_document.aria_ssm.json
 }
+
+data "aws_iam_policy_document" "aria_kb" {
+  statement {
+    sid       = "BedrockKnowledgeBaseRetrieve"
+    effect    = "Allow"
+    actions   = ["bedrock:Retrieve"]
+    resources = [aws_bedrockagent_knowledge_base.shopsmart.arn]
+  }
+}
+
+resource "aws_iam_role_policy" "aria_kb" {
+  name   = "AriaKnowledgeBaseRetrieve"
+  role   = aws_iam_role.aria.id
+  policy = data.aws_iam_policy_document.aria_kb.json
+}

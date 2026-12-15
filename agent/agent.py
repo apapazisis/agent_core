@@ -1,29 +1,24 @@
 """
 Aria — ShopSmart AI Customer Support Agent
-Module 03: Runtime — Deploy the self-contained agent
+Module 04: Knowledge Base
 
-This is the *same* agent you built and ran locally in Module 02 — the same
-simulated tools, the same inline FAQ and policy in the system prompt. The only
-meaningful change is how it is invoked: instead of a local CLI loop, it exposes
-a BedrockAgentCoreApp entrypoint so it can be hosted on Amazon Bedrock
-AgentCore Runtime (managed, scalable, observable).
+This is the Module 03 agent with one change: the ShopSmart FAQ is no longer
+inlined in the system prompt. Instead, Aria retrieves policy, shipping, and
+payment answers from a Bedrock Knowledge Base via a new tool,
+`retrieve_from_knowledge_base`.
 
-Nothing is made "real" yet — the tools still return hardcoded data. Later
-modules replace each simulated piece with a managed capability:
+The order/product/tracking tools are still simulated (they become real via
+Gateway in Module 05). This module is about externalizing *knowledge*, and
+about the production loop: change the agent, rebuild the image, redeploy.
 
-  - inline FAQ knowledge        → Knowledge Base   (Module 04)
-  - simulated order/product/... → Gateway (real APIs) (Module 05)
-  - simulated carrier tracking  → Browser           (Module 09)
-  - policy rules in the prompt  → Policy             (Module 08)
-  - conversation memory         → Memory             (Module 06)
-  - "who is the customer?"      → Identity           (Module 07)
-
-Configuration (model, region) is loaded from SSM Parameter Store at startup
-(see config.py).
+Configuration (model, region, KB id, KB result count) is loaded from SSM
+Parameter Store at startup (see config.py). Set SSM_ENABLED=false to run
+locally with env vars.
 """
 
 import logging
 
+import boto3
 from bedrock_agentcore.runtime import BedrockAgentCoreApp
 from strands import Agent, tool
 from strands.models import BedrockModel
@@ -39,10 +34,14 @@ logging.basicConfig(
 logger = logging.getLogger("aria")
 logger.info("Starting Aria with config: %s", cfg)
 
-# ── Simulated data ────────────────────────────────────────────────────────────
-# Identical to Module 02. Shapes match the real DynamoDB records (see
-# shopsmart-backend/seed_data.py), so when we swap these tools for real APIs in
-# Module 05 the agent behaves the same.
+# ── AWS clients ───────────────────────────────────────────────────────────────
+
+bedrock_agent_runtime = boto3.client(
+    "bedrock-agent-runtime",
+    region_name=cfg.region,
+)
+
+# ── Simulated data (still simulated — real via Gateway in Module 05) ────────────
 
 _PRODUCTS = {
     "P001": {
@@ -173,7 +172,50 @@ _TRACKING = {
 }
 
 
-# ── Tools (simulated — identical to Module 02) ──────────────────────────────────
+# ── Knowledge Base tool (NEW in Module 04) ──────────────────────────────────────
+
+@tool
+def retrieve_from_knowledge_base(query: str) -> str:
+    """
+    Retrieve relevant information from the ShopSmart knowledge base.
+    Use this tool to answer questions about return policy, shipping,
+    payment methods, store hours, and general FAQs.
+
+    Args:
+        query: The customer's question or search query
+
+    Returns:
+        Relevant content from ShopSmart's knowledge base documents
+    """
+    logger.info("🔧 retrieve_from_knowledge_base(query=%r)", query)
+    if not cfg.knowledge_base_id:
+        return "Knowledge base not configured."
+
+    try:
+        response = bedrock_agent_runtime.retrieve(
+            knowledgeBaseId=cfg.knowledge_base_id,
+            retrievalQuery={"text": query},
+            retrievalConfiguration={
+                "managedSearchConfiguration": {
+                    "numberOfResults": cfg.kb_num_results,
+                }
+            },
+        )
+        results = response.get("retrievalResults", [])
+        if not results:
+            return "No relevant information found in the knowledge base."
+
+        return "\n\n".join([
+            r["content"]["text"]
+            for r in results
+            if r.get("content", {}).get("text")
+        ])
+    except Exception as e:
+        logger.error("Knowledge base retrieval failed: %s", e, exc_info=True)
+        return "Knowledge base retrieval is currently unavailable."
+
+
+# ── Simulated tools (unchanged from Module 03) ──────────────────────────────────
 
 @tool
 def get_order(order_id: str) -> dict:
@@ -315,33 +357,20 @@ def check_carrier_tracking(tracking_number: str) -> dict:
     return tracking
 
 
-# ── System Prompt (identical to Module 02) ──────────────────────────────────────
+# ── System Prompt (FAQ removed — Aria retrieves it from the KB now) ─────────────
 
 SYSTEM_PROMPT = """You are Aria, the AI customer support agent for ShopSmart — a friendly online retail store.
 
 Your role is to help customers with their shopping experience. Be warm, helpful, and concise.
 
 ## How to use your tools
+- For policy questions (returns, refunds, shipping, payments, store hours, general FAQs): use retrieve_from_knowledge_base. Do not rely on memorized policy — always look it up.
 - For order questions: use get_order (when you have an order ID) or list_orders (when you have a customer ID).
 - For product questions: use search_products (by keyword) or get_product (by product ID).
 - For "where is my package?": first get the order's trackingNumber via get_order, then call check_carrier_tracking.
 - For returns, exchanges, complaints, or inquiries: use submit_request.
-- Never invent order, product, or tracking details — always use a tool to get real data.
+- Never invent order, product, tracking, or policy details — always use a tool to get accurate data.
 - If a customer asks about their orders but has not given a customer ID or order ID, politely ask for it.
-
-## ShopSmart policies (follow these exactly)
-- Returns are accepted within 30 days of delivery for standard items (electronics: 15 days).
-- Items must be in original, unused condition with tags attached.
-- Return shipping is free for defective or wrong items; $5.99 for change-of-mind or sizing returns.
-- Refunds are processed within 3–5 business days after the returned item is received.
-- ShopSmart does not do direct exchanges: return the original and place a new order.
-
-## Shipping
-- Standard: 5–7 business days, free on orders over $50. Express: 2–3 business days, $9.99.
-- Same-day delivery in select cities, $14.99. International to 30 countries, rates vary.
-
-## Payment methods
-- Visa, Mastercard, American Express, Discover; PayPal, Apple Pay, Google Pay; ShopSmart Gift Cards.
 
 ## Tone
 - Friendly but professional. Keep simple answers to 2–3 sentences.
@@ -354,6 +383,7 @@ agent = Agent(
     model=BedrockModel(model_id=cfg.model_id, region_name=cfg.region),
     system_prompt=SYSTEM_PROMPT,
     tools=[
+        retrieve_from_knowledge_base,
         get_order,
         list_orders,
         get_product,
@@ -364,8 +394,6 @@ agent = Agent(
 )
 
 # ── AgentCore Runtime Entrypoint ───────────────────────────────────────────────
-# This is the one meaningful change from Module 02: instead of a local CLI loop,
-# the agent exposes an entrypoint that AgentCore Runtime calls on every request.
 
 app = BedrockAgentCoreApp()
 

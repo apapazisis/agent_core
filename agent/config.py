@@ -1,17 +1,14 @@
 """
-Aria — Module 03 (Runtime) configuration loader.
+Aria — Module 04 configuration loader.
 
-Module 03 deploys the self-contained agent from Module 02 onto AgentCore
-Runtime with the *smallest possible change*. The only real difference from
-Module 02 is the entrypoint (BedrockAgentCoreApp) — the tools are still
-simulated and there is no Knowledge Base yet (that arrives in Module 04).
-
-This module reads just two values from SSM Parameter Store under /aria/:
-  /aria/model_id  — Bedrock model ID
-  /aria/region    — AWS Region
+Module 04 uses these SSM parameters under /aria/:
+  /aria/model_id              — Bedrock model ID
+  /aria/knowledge_base_id     — Bedrock Knowledge Base ID
+  /aria/kb_num_results        — Number of Knowledge Base chunks per query
+  /aria/region                — AWS Region
 
 Set SSM_ENABLED=false for local development and use environment variables
-instead (MODEL_ID / AWS_REGION).
+instead.
 """
 
 import logging
@@ -24,6 +21,8 @@ logger = logging.getLogger(__name__)
 
 _DEFAULTS = {
     "model_id": "eu.anthropic.claude-sonnet-4-6",
+    "knowledge_base_id": "",
+    "kb_num_results": "5",
     "region": "eu-central-1",
 }
 
@@ -66,9 +65,20 @@ class AgentConfig:
         self.region = os.environ.get("AWS_REGION", _DEFAULTS["region"])
         ssm = _load_from_ssm(self.region) if _ssm_enabled() else {}
         self.model_id = _resolve("model_id", ssm)
+        self.knowledge_base_id = _resolve("knowledge_base_id", ssm)
+        self.kb_num_results = int(_resolve("kb_num_results", ssm))
+
+        if not self.knowledge_base_id:
+            logger.warning("Configuration warning: knowledge_base_id is not set")
+        if not 1 <= self.kb_num_results <= 20:
+            raise ValueError("kb_num_results must be between 1 and 20")
 
     def __repr__(self):
-        return f"AgentConfig(region={self.region!r}, model_id={self.model_id!r})"
+        return (
+            f"AgentConfig(region={self.region!r}, model_id={self.model_id!r}, "
+            f"knowledge_base_id={'<set>' if self.knowledge_base_id else '<not set>'}, "
+            f"kb_num_results={self.kb_num_results})"
+        )
 
 
 cfg = AgentConfig()
