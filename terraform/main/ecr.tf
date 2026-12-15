@@ -1,6 +1,6 @@
 resource "aws_ecr_repository" "aria" {
   name                 = "aria-agent"
-  image_tag_mutability = "IMMUTABLE"
+  image_tag_mutability = "MUTABLE"
   force_delete         = false
 
   image_scanning_configuration {

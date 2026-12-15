@@ -23,8 +23,8 @@ from botocore.exceptions import ClientError
 logger = logging.getLogger(__name__)
 
 _DEFAULTS = {
-    "model_id": "us.anthropic.claude-sonnet-4-6",
-    "region": "us-east-1",
+    "model_id": "eu.anthropic.claude-sonnet-4-6",
+    "region": "eu-central-1",
 }
 
 

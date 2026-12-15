@@ -5,7 +5,7 @@ A Streamlit-based chat interface for interacting with the Aria agent deployed
 on AgentCore Runtime (Module 03+).
 
 Usage:
-    export AWS_REGION="us-east-1"
+    export AWS_REGION="eu-central-1"
     streamlit run app.py
 """
 
@@ -25,7 +25,7 @@ st.set_page_config(
 
 # ── Configuration ─────────────────────────────────────────────────────────────
 
-REGION = os.environ.get("AWS_REGION", "us-east-1")
+REGION = os.environ.get("AWS_REGION", "eu-central-1")
 
 @st.cache_resource
 def load_runtime_arn() -> str:
