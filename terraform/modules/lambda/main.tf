@@ -1,0 +1,21 @@
+resource "aws_cloudwatch_log_group" "this" {
+  name              = "/aws/lambda/${var.name}"
+  retention_in_days = 14
+}
+
+resource "aws_lambda_function" "this" {
+  function_name    = var.name
+  role             = aws_iam_role.this.arn
+  runtime          = "python3.13"
+  architectures    = ["arm64"]
+  handler          = "handler.lambda_handler"
+  filename         = var.filename
+  source_code_hash = var.source_code_hash
+  memory_size      = 128
+  timeout          = 10
+
+  depends_on = [
+    aws_cloudwatch_log_group.this,
+    aws_iam_role_policy_attachment.this,
+  ]
+}
