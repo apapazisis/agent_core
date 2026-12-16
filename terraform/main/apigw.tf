@@ -12,10 +12,15 @@ module "list_orders_gateway" {
   rest_api_id               = aws_api_gateway_rest_api.shopsmart.id
   rest_api_execution_arn    = aws_api_gateway_rest_api.shopsmart.execution_arn
   rest_api_root_resource_id = aws_api_gateway_rest_api.shopsmart.root_resource_id
-  operation_name            = "list_orders"
   function_name             = module.list_orders_lambda.function_name
   function_invoke_arn       = module.list_orders_lambda.function_invoke_arn
   path_part                 = "orders"
+  http_method               = "GET"
+  operation_name            = "list_orders"
+
+  request_parameters = {
+    "method.request.querystring.customerId" = true
+  }
 }
 
 resource "aws_api_gateway_deployment" "shopsmart" {

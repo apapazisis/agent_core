@@ -5,15 +5,13 @@ resource "aws_api_gateway_resource" "this" {
 }
 
 resource "aws_api_gateway_method" "this" {
-  rest_api_id    = var.rest_api_id
-  resource_id    = aws_api_gateway_resource.this.id
-  http_method    = "GET"
-  operation_name = var.operation_name
-  authorization  = "AWS_IAM"
-
-  request_parameters = {
-    "method.request.querystring.customerId" = true
-  }
+  rest_api_id        = var.rest_api_id
+  resource_id        = aws_api_gateway_resource.this.id
+  http_method        = var.http_method
+  operation_name     = var.operation_name
+  authorization      = "AWS_IAM"
+  request_parameters = var.request_parameters
+  request_models     = var.request_models
 }
 
 resource "aws_api_gateway_integration" "this" {
@@ -22,7 +20,7 @@ resource "aws_api_gateway_integration" "this" {
   http_method             = aws_api_gateway_method.this.http_method
   type                    = "AWS_PROXY"
   uri                     = var.function_invoke_arn
-  integration_http_method = "POST"
+  integration_http_method = "POST" # πάντα POST για Lambda
 }
 
 resource "aws_api_gateway_method_response" "this" {
@@ -33,9 +31,9 @@ resource "aws_api_gateway_method_response" "this" {
 }
 
 resource "aws_lambda_permission" "this" {
-  statement_id  = "AllowShopSmartApi"
+  statement_id  = "AllowApiGateway-${var.operation_name}"
   action        = "lambda:InvokeFunction"
   function_name = var.function_name
   principal     = "apigateway.amazonaws.com"
-  source_arn    = "${var.rest_api_execution_arn}/*/GET/${var.path_part}"
+  source_arn    = "${var.rest_api_execution_arn}/*/${aws_api_gateway_method.this.http_method}${aws_api_gateway_resource.this.path}"
 }
