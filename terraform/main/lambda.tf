@@ -26,4 +26,17 @@ module "order_lambda" {
   environment_variables = {
     ORDERS_TABLE = "orders"
   }
+
+   policy_statements = [
+    {
+      actions   = [
+        "dynamodb:GetItem", 
+        "dynamodb:PutItem", 
+        "dynamodb:UpdateItem", 
+        "dynamodb:Query", 
+        "dynamodb:Scan"
+      ]
+      resources = [aws_dynamodb_table.orders.arn]
+    }
+  ]
 }
