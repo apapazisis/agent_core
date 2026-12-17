@@ -1,6 +1,6 @@
 resource "aws_api_gateway_resource" "this" {
   rest_api_id = var.rest_api_id
-  parent_id   = var.rest_api_root_resource_id
+  parent_id   = var.parent_id
   path_part   = var.path_part
 }
 
@@ -35,5 +35,5 @@ resource "aws_lambda_permission" "this" {
   action        = "lambda:InvokeFunction"
   function_name = var.function_name
   principal     = "apigateway.amazonaws.com"
-  source_arn    = "${var.rest_api_execution_arn}/*/${aws_api_gateway_method.this.http_method}${aws_api_gateway_resource.this.path}"
+  source_arn    = "${var.rest_api_execution_arn}/*/${aws_api_gateway_method.this.http_method}${replace(aws_api_gateway_resource.this.path, "/\\{[^}]+\\}/", "*")}"
 }

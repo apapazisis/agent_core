@@ -2,7 +2,7 @@ variable "rest_api_id" {
   type = string
 }
 
-variable "rest_api_root_resource_id" {
+variable "parent_id" {
   type = string
 }
 
