@@ -32,7 +32,11 @@ module "order_gateway" {
   function_invoke_arn    = module.order_lambda.function_invoke_arn
   path_part              = "{orderId}"
   http_method            = "GET"
-  operation_name         = "order"
+  operation_name         = "get_order"
+
+  request_parameters = {
+    "method.request.path.orderId" = true
+  }
 }
 
 resource "aws_api_gateway_deployment" "shopsmart" {
