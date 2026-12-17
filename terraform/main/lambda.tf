@@ -3,6 +3,20 @@ module "list_orders_lambda" {
   name             = "list_orders_lambda"
   source_file      = "${path.module}/lambda/list_orders/handler.py"
   output_path      = "${path.root}/.terraform/list_orders_lambda.zip"
+
+  environment_variables = {
+    ORDERS_TABLE = "orders"
+  }
+
+   policy_statements = [
+    {
+      actions   = [
+        "dynamodb:Query", 
+        "dynamodb:Scan"
+      ]
+      resources = [aws_dynamodb_table.orders.arn]
+    }
+  ]
 }
 
 module "order_lambda" {
@@ -19,10 +33,6 @@ module "order_lambda" {
     {
       actions   = [
         "dynamodb:GetItem", 
-        "dynamodb:PutItem", 
-        "dynamodb:UpdateItem", 
-        "dynamodb:Query", 
-        "dynamodb:Scan"
       ]
       resources = [aws_dynamodb_table.orders.arn]
     }
