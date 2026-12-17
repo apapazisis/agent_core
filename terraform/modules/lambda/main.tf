@@ -14,6 +14,14 @@ resource "aws_lambda_function" "this" {
   memory_size      = 128
   timeout          = 10
 
+  dynamic "environment" {
+    for_each = length(var.environment_variables) > 0 ? [1] : []
+
+    content {
+      variables = var.environment_variables
+    }
+  }
+
   depends_on = [
     aws_cloudwatch_log_group.this,
     aws_iam_role_policy_attachment.this,

@@ -22,4 +22,8 @@ module "order_lambda" {
   name             = "order_lambda"
   filename         = data.archive_file.order_lambda.output_path
   source_code_hash = data.archive_file.order_lambda.output_base64sha256
+
+  environment_variables = {
+    ORDERS_TABLE = "orders"
+  }
 }
