@@ -9,8 +9,8 @@ resource "aws_lambda_function" "this" {
   runtime          = "python3.13"
   architectures    = ["arm64"]
   handler          = "handler.lambda_handler"
-  filename         = var.filename
-  source_code_hash = var.source_code_hash
+  filename         = data.archive_file.order_lambda.output_path
+  source_code_hash = data.archive_file.order_lambda.output_base64sha256
   memory_size      = 128
   timeout          = 10
 
