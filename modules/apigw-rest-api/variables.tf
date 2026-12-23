@@ -3,14 +3,12 @@ variable "name" {
 }
 
 variable "description" {
-  type = string
+  type    = string
+  default = null
 }
 
-variable "stage_name" {
-  type = string
-}
-
-variable "triggers" {
-  type = map(string)
-  default = {}
+variable "endpoint_types" {
+  description = "REGIONAL, EDGE or PRIVATE."
+  type        = list(string)
+  default     = ["REGIONAL"]
 }

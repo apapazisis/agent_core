@@ -7,7 +7,6 @@ include "apigw-rest-api" {
 }
 
 inputs = {
-  name = "shopsmart-api"
+  name        = "shopsmart-api"
   description = "ShopSmart orders API"
-  stage_name = "test"
 }
