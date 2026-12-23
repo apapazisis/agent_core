@@ -3,5 +3,5 @@ terraform {
 }
 
 inputs = {
-  name = "agent-core"
+  name = "aria-agent"
 }
