@@ -25,7 +25,7 @@ resource "aws_bedrockagent_data_source" "shopsmart_docs" {
         type    = "S3"
         version = "1"
         connectionConfiguration = {
-          bucketName           = "shopsmart-knowledge-base-${data.aws_caller_identity.current.account_id}"
+          bucketName           = var.bucket_name
           bucketOwnerAccountId = data.aws_caller_identity.current.account_id
         }
         aclEnabled = false
