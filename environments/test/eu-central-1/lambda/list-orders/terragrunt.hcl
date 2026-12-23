@@ -19,7 +19,6 @@ dependency "orders_table" {
 inputs = {
   name = "list_orders"
 
-  # Absolute paths: Terragrunt runs the module from .terragrunt-cache.
   source_file = "${get_repo_root()}/lambda/list_orders/handler.py"
   output_path = "${get_terragrunt_dir()}/.terragrunt-cache/list_orders.zip"
 
