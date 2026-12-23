@@ -9,6 +9,6 @@ variable "stage_name" {
 }
 
 variable "redeployment_hashes" {
-  type        = map(string)
-  description = "A map of hashes used to trigger redeployment."
+  type        = list(string)
+  description = "A list of hashes used to trigger redeployment."
 }

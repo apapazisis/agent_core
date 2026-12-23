@@ -20,7 +20,6 @@ inputs = {
     "shopsmart-api" = {
       description = "ShopSmart orders API"
       rest_api_id = dependency.apigw-rest-api.outputs.rest_api_id
-      stage       = dependency.apigw-stage.outputs.stage_name
 
       tools = {
         list_orders = {

@@ -4,8 +4,22 @@ include "root" {
 }
 
 dependency "apigw-rest-api"  { config_path = "${get_terragrunt_dir()}/../apigw-rest-api" }
-dependency "route_orders"    { config_path = "${get_terragrunt_dir()}/../apigw-routes/orders" }
+
+dependency "route_orders"    { 
+  config_path = "${get_terragrunt_dir()}/../apigw-routes/orders" 
+
+  mock_outputs = {
+    redeployment_hash = "mocked_redeployment_hash"
+  }
+
+  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]  
+}
+
 dependency "route_orders_id" { config_path = "${get_terragrunt_dir()}/../apigw-routes/orders-id" }
+
+include "apigw-stage" {
+  path = "${dirname(find_in_parent_folders("root.hcl"))}/_envcommon/apigw-stage.hcl"
+}
 
 inputs = {
   rest_api_id = dependency.apigw-rest-api.outputs.rest_api_id
