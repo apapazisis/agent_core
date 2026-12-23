@@ -5,6 +5,7 @@ locals {
   project     = "agent-core"
   environment = local.env_vars.locals.environment
   account_id  = local.env_vars.locals.aws_account_id
+  stage_name = local.env_vars.locals.apigw_stage_name
   aws_region  = local.region_vars.locals.aws_region
 }
 
