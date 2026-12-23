@@ -2,8 +2,8 @@ terraform {
   source = "${dirname(find_in_parent_folders("root.hcl"))}/modules/agentcore/gateway"
 }
 
-dependency "apigw" {
-  config_path = "${get_terragrunt_dir()}/../apigw"
+dependency "apigw-rest-api" {
+  config_path = "${get_terragrunt_dir()}/../apigw-rest-api"
 
   mock_outputs = {
     rest_api_id = "mock0000"
@@ -19,8 +19,8 @@ inputs = {
   api_gateway_targets = {
     "shopsmart-api" = {
       description = "ShopSmart orders API"
-      rest_api_id = dependency.apigw.outputs.rest_api_id
-      stage       = dependency.apigw.outputs.stage_name
+      rest_api_id = dependency.apigw-rest-api.outputs.rest_api_id
+      stage       = dependency.apigw-rest-api.outputs.stage_name
 
       tools = {
         list_orders = {
