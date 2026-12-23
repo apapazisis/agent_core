@@ -1,0 +1,42 @@
+resource "aws_iam_service_linked_role" "agentcore_runtime_identity" {
+  aws_service_name = "runtime-identity.bedrock-agentcore.amazonaws.com"
+}
+
+resource "aws_iam_role" "aria" {
+  name               = "AriaAgentExecutionRole"
+  assume_role_policy = data.aws_iam_policy_document.aria_trust.json
+}
+
+resource "aws_iam_role_policy_attachment" "aria" {
+  for_each = toset([
+    "arn:aws:iam::aws:policy/AmazonBedrockFullAccess",
+    "arn:aws:iam::aws:policy/BedrockAgentCoreFullAccess",
+    "arn:aws:iam::aws:policy/CloudWatchLogsFullAccess",
+    "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly",
+  ])
+
+  role       = aws_iam_role.aria.name
+  policy_arn = each.value
+}
+
+data "aws_iam_policy_document" "aria_ssm" {
+  statement {
+    sid    = "SSMReadAriaConfig"
+    effect = "Allow"
+    actions = [
+      "ssm:GetParametersByPath",
+      "ssm:GetParameters",
+      "ssm:GetParameter",
+    ]
+    resources = [
+      "arn:aws:ssm:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:parameter/aria",
+      "arn:aws:ssm:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:parameter/aria/*",
+    ]
+  }
+}
+
+resource "aws_iam_role_policy" "aria_ssm" {
+  name   = "AriaRuntimeConfigAccess"
+  role   = aws_iam_role.aria.id
+  policy = data.aws_iam_policy_document.aria_ssm.json
+}
