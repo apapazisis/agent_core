@@ -11,11 +11,17 @@ dependency "route_orders"    {
   mock_outputs = {
     redeployment_hash = "mocked_redeployment_hash"
   }
-
   mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]  
 }
 
-dependency "route_orders_id" { config_path = "${get_terragrunt_dir()}/../apigw-routes/orders-id" }
+dependency "route_orders_id" { 
+  config_path = "${get_terragrunt_dir()}/../apigw-routes/orders-id" 
+
+  mock_outputs = {
+    redeployment_hash = "mocked_redeployment_hash"
+  }
+  mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
+}
 
 include "apigw-stage" {
   path = "${dirname(find_in_parent_folders("root.hcl"))}/_envcommon/apigw-stage.hcl"
