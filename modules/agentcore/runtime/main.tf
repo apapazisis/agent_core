@@ -5,7 +5,7 @@ resource "aws_bedrockagentcore_agent_runtime" "aria" {
 
   agent_runtime_artifact {
     container_configuration {
-      container_uri = "${var.ecr_repository_url}@${"latest"}"
+      container_uri = "${var.ecr_repository_url}@${"sha256:6ecb13a11019882058a0585c0681e31c6b56cb0ea0e1c3bb016b970637a5f920"}"
     }
   }
 

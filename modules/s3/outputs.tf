@@ -1,3 +1,3 @@
-output "backet_name" {
+output "bucket_name" {
   value = aws_s3_bucket.this.id
 }
