@@ -1,5 +1,12 @@
 terraform {
-    source = "${dirname(find_in_parent_folders("root.hcl"))}/modules/agentcore/runtime"
+  source = "${dirname(find_in_parent_folders("root.hcl"))}/modules/agentcore/runtime"
+}
+
+locals {
+  env_vars    = read_terragrunt_config(find_in_parent_folders("env.hcl"))
+  region_vars = read_terragrunt_config(find_in_parent_folders("region.hcl"))
+
+  ssm_arn_prefix = "arn:aws:ssm:${local.region_vars.locals.aws_region}:${local.env_vars.locals.aws_account_id}:parameter"
 }
 
 dependency "ecr" {
@@ -14,6 +21,13 @@ dependency "ecr" {
 }
 
 inputs = {
-    ecr_repository_url = dependency.ecr.outputs.ecr_repository_url
-    ecr_repository_name = dependency.ecr.outputs.ecr_repository_name
+  ecr_repository_url  = dependency.ecr.outputs.ecr_repository_url
+  ecr_repository_name = dependency.ecr.outputs.ecr_repository_name
+
+  managed_policy_arns = [
+    "arn:aws:iam::aws:policy/AmazonBedrockFullAccess",
+    "arn:aws:iam::aws:policy/BedrockAgentCoreFullAccess",
+    "arn:aws:iam::aws:policy/CloudWatchLogsFullAccess",
+    "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly",
+  ]
 }

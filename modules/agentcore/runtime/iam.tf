@@ -8,35 +8,30 @@ resource "aws_iam_role" "aria" {
 }
 
 resource "aws_iam_role_policy_attachment" "aria" {
-  for_each = toset([
-    "arn:aws:iam::aws:policy/AmazonBedrockFullAccess",
-    "arn:aws:iam::aws:policy/BedrockAgentCoreFullAccess",
-    "arn:aws:iam::aws:policy/CloudWatchLogsFullAccess",
-    "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly",
-  ])
+  for_each = toset(var.managed_policy_arns)
 
   role       = aws_iam_role.aria.name
   policy_arn = each.value
 }
 
-data "aws_iam_policy_document" "aria_ssm" {
-  statement {
-    sid    = "SSMReadAriaConfig"
-    effect = "Allow"
-    actions = [
-      "ssm:GetParametersByPath",
-      "ssm:GetParameters",
-      "ssm:GetParameter",
-    ]
-    resources = [
-      "arn:aws:ssm:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:parameter/aria",
-      "arn:aws:ssm:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:parameter/aria/*",
-    ]
+data "aws_iam_policy_document" "inline" {
+  for_each = var.inline_policies
+
+  dynamic "statement" {
+    for_each = each.value
+    content {
+      sid       = statement.value.sid
+      effect    = statement.value.effect
+      actions   = statement.value.actions
+      resources = statement.value.resources
+    }
   }
 }
 
-resource "aws_iam_role_policy" "aria_ssm" {
-  name   = "AriaRuntimeConfigAccess"
+resource "aws_iam_role_policy" "inline" {
+  for_each = var.inline_policies
+
+  name   = each.key
   role   = aws_iam_role.aria.id
-  policy = data.aws_iam_policy_document.aria_ssm.json
+  policy = data.aws_iam_policy_document.inline[each.key].json
 }
