@@ -1,7 +1,0 @@
-terraform {
-    source = "${dirname(find_in_parent_folders("root.hcl"))}/modules/ecr"
-}
-
-inputs = {
-  name = "aria-agent"
-}
