@@ -21,7 +21,10 @@ unit "list-orders-route" {
     execution_arn       = dependency.apigw-rest-api.outputs.execution_arn
     parent_id           = dependency.apigw-rest-api.outputs.root_resource_id
     function_name       = dependency.list-orders-lambda.outputs.function_name
-    function_invoke_arn = dependency.list-orders-lambda.outputs.function_invoke_arn
+    function_invoke_arn = dependency.list-orders-lambda.outputs.function_invoke_arn    
+    # request_parameters = {
+    #   "method.request.querystring.customerId" = true
+    # }
   }
 
   autoinclude {
@@ -50,6 +53,9 @@ unit "get-order-route" {
     parent_id           = dependency.list-orders-lambda.outputs.resource_id
     function_name       = dependency.get-order-lambda.outputs.function_name
     function_invoke_arn = dependency.get-order-lambda.outputs.function_invoke_arn
+    # request_parameters = {
+    #   "method.request.path.orderId" = true
+    # }
   }
 
   autoinclude {
