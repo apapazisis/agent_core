@@ -272,7 +272,7 @@ unit "apigw-stage" {
 
     inputs = {
       rest_api_id = dependency.apigw-rest-api.outputs.rest_api_id
-      redeployment_hash = [
+      redeployment_hashes = [
         dependency.list-orders-route.outputs.redeployment_hash,
         dependency.get-order-route.outputs.redeployment_hash
       ]
