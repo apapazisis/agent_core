@@ -167,11 +167,11 @@ unit "list-orders-route" {
     }
 
     inputs = {
-      rest_api_id         = dependency.apigw-rest-api.outputs.rest_api_id
-      execution_arn       = dependency.apigw-rest-api.outputs.execution_arn
-      parent_id           = dependency.apigw-rest-api.outputs.root_resource_id
-      function_name       = dependency.list-orders-lambda.outputs.function_name
-      function_invoke_arn = dependency.list-orders-lambda.outputs.function_invoke_arn
+      rest_api_id            = dependency.apigw-rest-api.outputs.rest_api_id
+      rest_api_execution_arn = dependency.apigw-rest-api.outputs.execution_arn
+      parent_id              = dependency.apigw-rest-api.outputs.root_resource_id
+      function_name          = dependency.list-orders-lambda.outputs.function_name
+      function_invoke_arn    = dependency.list-orders-lambda.outputs.function_invoke_arn
     }
   }
 }
@@ -203,19 +203,29 @@ unit "get-order-route" {
 
     dependency "get-order-lambda" {
       config_path = unit.get-order-lambda.path
+
+      mock_outputs = {
+        function_name       = "function-name"
+        function_invoke_arn = "function-arn"
+      }
     }
 
     dependency "list-orders-route" {
       config_path = unit.list-orders-route.path
+
+      mock_outputs = {
+        resource_id       = "resource-id"
+        resource_path     = "resource-path"
+        redeployment_hash = "redeployment-hash"
+      }
     }
 
     inputs = {
-      parent_id           = dependency.parent.outputs.resource_id
-      rest_api_id         = dependency.apigw-rest-api.outputs.rest_api_id
-      execution_arn       = dependency.apigw-rest-api.outputs.execution_arn
-      parent_id           = dependency.list-orders-lambda.outputs.resource_id
-      function_name       = dependency.get-order-lambda.outputs.function_name
-      function_invoke_arn = dependency.get-order-lambda.outputs.function_invoke_arn
+      rest_api_id            = dependency.apigw-rest-api.outputs.rest_api_id
+      rest_api_execution_arn = dependency.apigw-rest-api.outputs.execution_arn
+      parent_id              = dependency.list-orders-route.outputs.resource_id
+      function_name          = dependency.get-order-lambda.outputs.function_name
+      function_invoke_arn    = dependency.get-order-lambda.outputs.function_invoke_arn
     }
   }
 }
@@ -242,10 +252,22 @@ unit "apigw-stage" {
 
     dependency "list-orders-route" {
       config_path = unit.list-orders-route.path
+
+      mock_outputs = {
+        resource_id       = "resource-id"
+        resource_path     = "resource-path"
+        redeployment_hash = "redeployment-hash"
+      }
     }
 
     dependency "get-order-route" {
       config_path = unit.get-order-route.path
+
+      mock_outputs = {
+        resource_id       = "resource-id"
+        resource_path     = "resource-path"
+        redeployment_hash = "redeployment-hash"
+      }
     }
   }
 }
