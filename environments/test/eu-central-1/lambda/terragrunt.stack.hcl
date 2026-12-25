@@ -149,13 +149,24 @@ unit "list-orders-route" {
   autoinclude {
     dependency "apigw-rest-api" {
       config_path = unit.apigw-rest-api.path
+
+      mock_outputs = {
+        rest_api_id      = "rest-api-id"
+        root_resource_id = "resource-id"
+        execution_arn    = "execution-arn"
+      }
     }
 
     dependency "list-orders-lambda" {
       config_path = unit.list-orders-lambda.path
+
+      mock_outputs = {
+        function_name       = "function-name"
+        function_invoke_arn = "function-arn"
+      }
     }
 
-    input = {
+    inputs = {
       rest_api_id         = dependency.apigw-rest-api.outputs.rest_api_id
       execution_arn       = dependency.apigw-rest-api.outputs.execution_arn
       parent_id           = dependency.apigw-rest-api.outputs.root_resource_id
@@ -182,6 +193,12 @@ unit "get-order-route" {
   autoinclude {
     dependency "apigw-rest-api" {
       config_path = unit.apigw-rest-api.path
+
+      mock_outputs = {
+        rest_api_id      = "rest-api-id"
+        root_resource_id = "resource-id"
+        execution_arn    = "execution-arn"
+      }
     }
 
     dependency "get-order-lambda" {
@@ -215,6 +232,12 @@ unit "apigw-stage" {
   autoinclude {
     dependency "apigw-rest-api" {
       config_path = unit.apigw-rest-api.path
+
+      mock_outputs = {
+        rest_api_id      = "rest-api-id"
+        root_resource_id = "resource-id"
+        execution_arn    = "execution-arn"
+      }
     }
 
     dependency "list-orders-route" {
