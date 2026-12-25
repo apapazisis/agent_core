@@ -66,7 +66,7 @@ unit "list-orders-lambda" {
   values = {
     name        = "list-orders"
     source_file = "${dirname(find_in_parent_folders("root.hcl"))}/lambda/list-orders/handler.py"
-    output_path = "${dirname(find_in_parent_folders("root.hcl"))}/catalog/units/lambda/list-orders-lambda.zip"
+    output_path = "${get_terragrunt_dir()}/.terragrunt-stack/list-orders-lambda/list-orders-lambda.zip"
   }
 
   autoinclude {
@@ -110,7 +110,7 @@ unit "get-order-lambda" {
   values = {
     name        = "get-order-lambda"
     source_file = "${dirname(find_in_parent_folders("root.hcl"))}/lambda/get-order/handler.py"
-    output_path = "${dirname(find_in_parent_folders("root.hcl"))}/catalog/units/lambda/get-order-lambda.zip"
+    output_path = "${get_terragrunt_dir()}/.terragrunt-stack/get-order-lambda/get-order-lambda.zip"
   }
 
   autoinclude {
