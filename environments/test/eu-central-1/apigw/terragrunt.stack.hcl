@@ -13,6 +13,14 @@ unit "list-orders-route" {
 
   path = "list-orders-route"
 
+  values = {
+    rest_api_id         = dependency.apigw-rest-api.outputs.rest_api_id
+    execution_arn       = dependency.apigw-rest-api.outputs.execution_arn
+    parent_id           = dependency.apigw-rest-api.outputs.root_resource_id
+    function_name       = dependency.list-orders-lambda.outputs.function_name
+    function_invoke_arn = dependency.list-orders-lambda.outputs.function_invoke_arn
+  }
+
   autoinclude {
     dependency "apigw-rest-api" {
       config_path = unit.apigw-rest-api.path
@@ -28,6 +36,14 @@ unit "get-order-route" {
   source = "${dirname(find_in_parent_folders("root.hcl"))}/catalog/units/apigw-route"
 
   path = "get-order-route"
+
+  values = {
+    rest_api_id         = dependency.apigw-rest-api.outputs.rest_api_id
+    execution_arn       = dependency.apigw-rest-api.outputs.execution_arn
+    parent_id           = dependency.apigw-rest-api.outputs.root_resource_id
+    function_name       = dependency.get-order-lambda.outputs.function_name
+    function_invoke_arn = dependency.get-order-lambda.outputs.function_invoke_arn
+  }
 
   autoinclude {
     dependency "apigw-rest-api" {
