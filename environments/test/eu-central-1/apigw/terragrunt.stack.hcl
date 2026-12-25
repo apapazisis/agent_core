@@ -39,7 +39,7 @@ unit "get-order-route" {
     }
 
     dependency "list-orders-route" {
-      config_path = unit.list-orders-route
+      config_path = unit.list-orders-route.path
     }
   }
 }
