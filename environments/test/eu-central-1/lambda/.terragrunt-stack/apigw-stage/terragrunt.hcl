@@ -7,5 +7,5 @@ terraform {
 }
 
 inputs = {
-  name = values.name
+  stage_name = values.stage_name
 }

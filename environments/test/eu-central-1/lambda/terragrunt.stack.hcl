@@ -236,7 +236,7 @@ unit "apigw-stage" {
   path = "apigw-stage"
 
   values = {
-    name = "agent-core"
+    stage_name = "agent-core"
   }
 
   autoinclude {
@@ -268,6 +268,14 @@ unit "apigw-stage" {
         resource_path     = "resource-path"
         redeployment_hash = "redeployment-hash"
       }
+    }
+
+    inputs = {
+      rest_api_id = dependency.apigw-rest-api.outputs.rest_api_id
+      redeployment_hash = [
+        dependency.list-orders-route.outputs.redeployment_hash,
+        dependency.get-order-route.outputs.redeployment_hash
+      ]
     }
   }
 }
