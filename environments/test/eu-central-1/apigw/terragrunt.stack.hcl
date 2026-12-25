@@ -45,6 +45,10 @@ unit "get-order-route" {
     dependency "get-order-lambda" {
       config_path = unit.get-order-lambda.path
     }
+
+    dependency "list-orders-route" {
+      config_path = unit.list-orders-route
+    }
   }
 }
 
