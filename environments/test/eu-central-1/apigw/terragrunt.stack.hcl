@@ -16,10 +16,6 @@ unit "list-orders-route" {
   autoinclude {
     dependency "apigw-rest-api" {
       config_path = unit.apigw-rest-api.path
-
-      mock_outputs = {
-        rest_api_id = ""
-      }
     }
 
     dependency "list-orders-lambda" {
@@ -36,10 +32,6 @@ unit "get-order-route" {
   autoinclude {
     dependency "apigw-rest-api" {
       config_path = unit.apigw-rest-api.path
-
-      mock_outputs = {
-        rest_api_id = ""
-      }
     }
 
     dependency "get-order-lambda" {
@@ -64,26 +56,14 @@ unit "apigw-stage" {
   autoinclude {
     dependency "apigw-rest-api" {
       config_path = unit.apigw-rest-api.path
-
-      mock_outputs = {
-        arn = ""
-      }
     }
 
     dependency "list-orders-route" {
       config_path = unit.list-orders-route.path
-
-      mock_outputs = {
-        arn = ""
-      }
     }
 
     dependency "get-order-route" {
       config_path = unit.get-order-route.path
-
-      mock_outputs = {
-        arn = ""
-      }
     }
   }
 }
