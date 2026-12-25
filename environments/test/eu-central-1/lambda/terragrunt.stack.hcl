@@ -48,14 +48,32 @@ unit "list-orders-lambda" {
   autoinclude {
     dependency "dynamodb-customers-table" {
       config_path = unit.dynamodb-customers-table.path
+
+      mock_outputs = {
+        name          = "customers"
+        hash_key      = "customerId"
+        hash_key_type = "S"
+      }
     }
 
     dependency "dynamodb-products-table" {
       config_path = unit.dynamodb-products-table.path
+
+      mock_outputs = {
+        name          = "products"
+        hash_key      = "productId"
+        hash_key_type = "S"
+      }
     }
 
     dependency "dynamodb-orders-table" {
       config_path = unit.dynamodb-orders-table.path
+
+      mock_outputs = {
+        name          = "orders"
+        hash_key      = "orderId"
+        hash_key_type = "S"
+      }
     }
   }
 }
@@ -74,14 +92,32 @@ unit "get-order-lambda" {
   autoinclude {
     dependency "dynamodb-customers-table" {
       config_path = unit.dynamodb-customers-table.path
+
+      mock_outputs = {
+        name          = "customers"
+        hash_key      = "customerId"
+        hash_key_type = "S"
+      }
     }
 
     dependency "dynamodb-products-table" {
       config_path = unit.dynamodb-products-table.path
+
+      mock_outputs = {
+        name          = "products"
+        hash_key      = "productId"
+        hash_key_type = "S"
+      }
     }
 
     dependency "dynamodb-orders-table" {
       config_path = unit.dynamodb-orders-table.path
+
+      mock_outputs = {
+        name          = "orders"
+        hash_key      = "orderId"
+        hash_key_type = "S"
+      }
     }
   }
 }
