@@ -14,14 +14,9 @@ unit "list-orders-route" {
   path = "list-orders-route"
 
   values = {
-    path_part           = "orders"
-    http_method         = "GET"
-    operation_name      = "list_orders"
-    rest_api_id         = dependency.apigw-rest-api.outputs.rest_api_id
-    execution_arn       = dependency.apigw-rest-api.outputs.execution_arn
-    parent_id           = dependency.apigw-rest-api.outputs.root_resource_id
-    function_name       = dependency.list-orders-lambda.outputs.function_name
-    function_invoke_arn = dependency.list-orders-lambda.outputs.function_invoke_arn    
+    path_part      = "orders"
+    http_method    = "GET"
+    operation_name = "list_orders"
     # request_parameters = {
     #   "method.request.querystring.customerId" = true
     # }
@@ -35,6 +30,14 @@ unit "list-orders-route" {
     dependency "list-orders-lambda" {
       config_path = unit.list-orders-lambda.path
     }
+
+    input = {
+      rest_api_id         = dependency.apigw-rest-api.outputs.rest_api_id
+      execution_arn       = dependency.apigw-rest-api.outputs.execution_arn
+      parent_id           = dependency.apigw-rest-api.outputs.root_resource_id
+      function_name       = dependency.list-orders-lambda.outputs.function_name
+      function_invoke_arn = dependency.list-orders-lambda.outputs.function_invoke_arn
+    }
   }
 }
 
@@ -44,15 +47,9 @@ unit "get-order-route" {
   path = "get-order-route"
 
   values = {
-    parent_id           = dependency.parent.outputs.resource_id
-    path_part           = "{orderId}"
-    http_method         = "GET"
-    operation_name      = "get_order"
-    rest_api_id         = dependency.apigw-rest-api.outputs.rest_api_id
-    execution_arn       = dependency.apigw-rest-api.outputs.execution_arn
-    parent_id           = dependency.list-orders-lambda.outputs.resource_id
-    function_name       = dependency.get-order-lambda.outputs.function_name
-    function_invoke_arn = dependency.get-order-lambda.outputs.function_invoke_arn
+    path_part      = "{orderId}"
+    http_method    = "GET"
+    operation_name = "get_order"
     # request_parameters = {
     #   "method.request.path.orderId" = true
     # }
@@ -69,6 +66,15 @@ unit "get-order-route" {
 
     dependency "list-orders-route" {
       config_path = unit.list-orders-route.path
+    }
+
+    inputs = {
+      parent_id           = dependency.parent.outputs.resource_id
+      rest_api_id         = dependency.apigw-rest-api.outputs.rest_api_id
+      execution_arn       = dependency.apigw-rest-api.outputs.execution_arn
+      parent_id           = dependency.list-orders-lambda.outputs.resource_id
+      function_name       = dependency.get-order-lambda.outputs.function_name
+      function_invoke_arn = dependency.get-order-lambda.outputs.function_invoke_arn
     }
   }
 }
