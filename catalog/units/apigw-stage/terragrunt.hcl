@@ -7,5 +7,7 @@ terraform {
 }
 
 inputs = {
-  name = values.name
+  stage_name          = values.stage_name
+  rest_api_id         = values.rest_api_id
+  redeployment_hashes = values.redeployment_hashes
 }
