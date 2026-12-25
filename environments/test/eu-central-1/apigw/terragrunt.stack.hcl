@@ -14,6 +14,16 @@ unit "list-orders-route" {
 
 unit "get-order-route" {
   source = "${dirname(find_in_parent_folders("root.hcl"))}/catalog/units/apigw-route"
+
+  autoinclude {
+    dependency "apigw-rest-api" {
+      config_path = unit.apigw-rest-api.path
+
+      mock_outputs = {
+        rest_api_id      = ""
+      }
+    }
+  }
 }
 
 unit "apigw-stage" {
