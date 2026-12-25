@@ -11,6 +11,8 @@ unit "apigw-rest-api" {
 unit "list-orders-route" {
   source = "${dirname(find_in_parent_folders("root.hcl"))}/catalog/units/apigw-route"
 
+  path = "list-orders-route"
+
   autoinclude {
     dependency "apigw-rest-api" {
       config_path = unit.apigw-rest-api.path
@@ -19,11 +21,17 @@ unit "list-orders-route" {
         rest_api_id = ""
       }
     }
+
+    dependency "list-orders-lambda" {
+      config_path = unit.list-orders-lambda.path
+    }
   }
 }
 
 unit "get-order-route" {
   source = "${dirname(find_in_parent_folders("root.hcl"))}/catalog/units/apigw-route"
+
+  path = "get-order-route"
 
   autoinclude {
     dependency "apigw-rest-api" {
@@ -32,6 +40,10 @@ unit "get-order-route" {
       mock_outputs = {
         rest_api_id = ""
       }
+    }
+
+    dependency "get-order-lambda" {
+      config_path = unit.get-order-lambda.path
     }
   }
 }
