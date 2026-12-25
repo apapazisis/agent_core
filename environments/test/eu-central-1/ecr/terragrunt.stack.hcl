@@ -7,6 +7,6 @@ unit "ecr-repository" {
     name                 = "aria-agent"
     image_tag_mutability = "MUTABLE"
     force_delete         = true
-    scan_on_push         = true
+    scan_on_push         = false
   }
 }
