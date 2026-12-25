@@ -1,3 +1,27 @@
+unit "s3-knowledge-base" {
+  source = "${dirname(find_in_parent_folders("root.hcl"))}/catalog/units/s3-bucket"
+
+  path = "s3-knowledge-base"
+
+  values = {
+    name          = "knowledge-base"
+    force_destroy = true
+  }
+}
+
+unit "ecr-repository" {
+  source = "${dirname(find_in_parent_folders("root.hcl"))}/catalog/units/ecr-repository"
+
+  path = "ecr-repository"
+
+  values = {
+    name                 = "aria-agent"
+    image_tag_mutability = "MUTABLE"
+    force_delete         = true
+    scan_on_push         = false
+  }
+}
+
 unit "dynamodb-customers-table" {
   source = "${dirname(find_in_parent_folders("root.hcl"))}/catalog/units/dynamodb-table"
 
