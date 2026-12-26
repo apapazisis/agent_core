@@ -177,9 +177,9 @@ unit "list-orders-route" {
     path_part      = "orders"
     http_method    = "GET"
     operation_name = "list_orders"
-    # request_parameters = {
-    #   "method.request.querystring.customerId" = true
-    # }
+    request_parameters = {
+      "method.request.querystring.customerId" = true
+    }
   }
 
   autoinclude {
@@ -225,9 +225,9 @@ unit "get-order-route" {
     path_part      = "{orderId}"
     http_method    = "GET"
     operation_name = "get_order"
-    # request_parameters = {
-    #   "method.request.path.orderId" = true
-    # }
+    request_parameters = {
+      "method.request.path.orderId" = true
+    }
   }
 
   autoinclude {
