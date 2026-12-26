@@ -78,6 +78,8 @@ unit "list-orders-lambda" {
         hash_key      = "customerId"
         hash_key_type = "S"
       }
+
+      mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
     }
 
     dependency "dynamodb-products-table" {
@@ -88,6 +90,8 @@ unit "list-orders-lambda" {
         hash_key      = "productId"
         hash_key_type = "S"
       }
+
+      mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
     }
 
     dependency "dynamodb-orders-table" {
@@ -98,6 +102,8 @@ unit "list-orders-lambda" {
         hash_key      = "orderId"
         hash_key_type = "S"
       }
+
+      mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
     }
   }
 }
@@ -122,6 +128,8 @@ unit "get-order-lambda" {
         hash_key      = "customerId"
         hash_key_type = "S"
       }
+
+      mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
     }
 
     dependency "dynamodb-products-table" {
@@ -132,6 +140,8 @@ unit "get-order-lambda" {
         hash_key      = "productId"
         hash_key_type = "S"
       }
+
+      mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
     }
 
     dependency "dynamodb-orders-table" {
@@ -142,6 +152,8 @@ unit "get-order-lambda" {
         hash_key      = "orderId"
         hash_key_type = "S"
       }
+
+      mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
     }
   }
 }
@@ -179,6 +191,8 @@ unit "list-orders-route" {
         root_resource_id = "resource-id"
         execution_arn    = "execution-arn"
       }
+
+      mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
     }
 
     dependency "list-orders-lambda" {
@@ -188,6 +202,8 @@ unit "list-orders-route" {
         function_name       = "function-name"
         function_invoke_arn = "function-arn"
       }
+
+      mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
     }
 
     inputs = {
@@ -223,6 +239,8 @@ unit "get-order-route" {
         root_resource_id = "resource-id"
         execution_arn    = "execution-arn"
       }
+
+      mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
     }
 
     dependency "get-order-lambda" {
@@ -232,6 +250,8 @@ unit "get-order-route" {
         function_name       = "function-name"
         function_invoke_arn = "function-arn"
       }
+
+      mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
     }
 
     dependency "list-orders-route" {
@@ -242,6 +262,8 @@ unit "get-order-route" {
         resource_path     = "resource-path"
         redeployment_hash = "redeployment-hash"
       }
+
+      mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
     }
 
     inputs = {
@@ -272,6 +294,8 @@ unit "apigw-stage" {
         root_resource_id = "resource-id"
         execution_arn    = "execution-arn"
       }
+
+      mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
     }
 
     dependency "list-orders-route" {
@@ -282,6 +306,8 @@ unit "apigw-stage" {
         resource_path     = "resource-path"
         redeployment_hash = "redeployment-hash"
       }
+
+      mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
     }
 
     dependency "get-order-route" {
@@ -292,6 +318,8 @@ unit "apigw-stage" {
         resource_path     = "resource-path"
         redeployment_hash = "redeployment-hash"
       }
+
+      mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
     }
 
     inputs = {
