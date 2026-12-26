@@ -1,5 +1,5 @@
 unit "s3-knowledge-base" {
-  source = "${dirname(find_in_parent_folders("root.hcl"))}/catalog/units/s3-bucket"
+  source = "github.com/apapazisis/terragrunt-catalog//units/s3-bucket"
 
   path = "s3-knowledge-base"
 
@@ -10,7 +10,7 @@ unit "s3-knowledge-base" {
 }
 
 unit "ecr-repository" {
-  source = "${dirname(find_in_parent_folders("root.hcl"))}/catalog/units/ecr-repository"
+  source = "github.com/apapazisis/terragrunt-catalog//units/ecr-repository"
 
   path = "ecr-repository"
 
@@ -23,7 +23,7 @@ unit "ecr-repository" {
 }
 
 unit "dynamodb-customers-table" {
-  source = "${dirname(find_in_parent_folders("root.hcl"))}/catalog/units/dynamodb-table"
+  source = "github.com/apapazisis/terragrunt-catalog//units/dynamodb-table"
 
   path = "dynamodb-customers-table"
 
@@ -35,7 +35,7 @@ unit "dynamodb-customers-table" {
 }
 
 unit "dynamodb-products-table" {
-  source = "${dirname(find_in_parent_folders("root.hcl"))}/catalog/units/dynamodb-table"
+  source = "github.com/apapazisis/terragrunt-catalog//units/dynamodb-table"
 
   path = "dynamodb-products-table"
 
@@ -47,7 +47,7 @@ unit "dynamodb-products-table" {
 }
 
 unit "dynamodb-orders-table" {
-  source = "${dirname(find_in_parent_folders("root.hcl"))}/catalog/units/dynamodb-table"
+  source = "github.com/apapazisis/terragrunt-catalog//units/dynamodb-table"
 
   path = "dynamodb-orders-table"
 
@@ -59,7 +59,7 @@ unit "dynamodb-orders-table" {
 }
 
 unit "list-orders-lambda" {
-  source = "${dirname(find_in_parent_folders("root.hcl"))}/catalog/units/lambda"
+  source = "github.com/apapazisis/terragrunt-catalog//units/lambda"
 
   path = "list-orders-lambda"
 
@@ -103,7 +103,7 @@ unit "list-orders-lambda" {
 }
 
 unit "get-order-lambda" {
-  source = "${dirname(find_in_parent_folders("root.hcl"))}/catalog/units/lambda"
+  source = "github.com/apapazisis/terragrunt-catalog//units/lambda"
 
   path = "get-order-lambda"
 
@@ -147,7 +147,7 @@ unit "get-order-lambda" {
 }
 
 unit "apigw-rest-api" {
-  source = "${dirname(find_in_parent_folders("root.hcl"))}/catalog/units/apigw-rest-api"
+  source = "github.com/apapazisis/terragrunt-catalog//units/apigw-rest-api"
 
   path = "apigw-rest-api"
 
@@ -157,7 +157,7 @@ unit "apigw-rest-api" {
 }
 
 unit "list-orders-route" {
-  source = "${dirname(find_in_parent_folders("root.hcl"))}/catalog/units/apigw-route"
+  source = "github.com/apapazisis/terragrunt-catalog//units/apigw-route"
 
   path = "list-orders-route"
 
@@ -201,7 +201,7 @@ unit "list-orders-route" {
 }
 
 unit "get-order-route" {
-  source = "${dirname(find_in_parent_folders("root.hcl"))}/catalog/units/apigw-route"
+  source = "github.com/apapazisis/terragrunt-catalog//units/apigw-route"
 
   path = "get-order-route"
 
@@ -255,7 +255,7 @@ unit "get-order-route" {
 }
 
 unit "apigw-stage" {
-  source = "${dirname(find_in_parent_folders("root.hcl"))}/catalog/units/apigw-stage"
+  source = "github.com/apapazisis/terragrunt-catalog//units/apigw-stage"
 
   path = "apigw-stage"
 
